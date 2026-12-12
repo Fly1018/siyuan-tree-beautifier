@@ -1,0 +1,175 @@
+body.cdf-on {
+    --cdf-accent: var(--b3-theme-accent, var(--b3-theme-primary));
+    --cdf-l: l;
+    --cdf-c: 0.12;
+    --cdf-hue-base: h;
+}
+
+body.cdf-on.cdf-style-soft {
+    --cdf-c: 0.08;
+}
+
+body.cdf-on.cdf-style-vivid {
+    --cdf-c: 0.2;
+}
+
+body.cdf-on.cdf-rule-fixed {
+    --cdf-hue-base: var(--cdf-fixed-hue, 0);
+}
+
+body.cdf-on .sy__file .file-tree__row[data-cdf] {
+    position: relative;
+    --cdf-bg: oklch(from var(--cdf-accent) var(--cdf-l) var(--cdf-c) calc(var(--cdf-hue-base) + var(--cdf-offset, 0)) / 0.12);
+    --cdf-bg-strong: oklch(from var(--cdf-accent) var(--cdf-l) calc(var(--cdf-c) + 0.03) calc(var(--cdf-hue-base) + var(--cdf-offset, 0)) / 0.15);
+    --cdf-line: oklch(from var(--cdf-accent) var(--cdf-l) calc(var(--cdf-c) - 0.04) calc(var(--cdf-hue-base) + var(--cdf-offset, 0)) / 0.36);
+    --cdf-rail: oklch(from var(--cdf-accent) var(--cdf-l) calc(var(--cdf-c) + 0.03) calc(var(--cdf-hue-base) + var(--cdf-offset, 0)) / 0.5);
+    --cdf-text: oklch(from var(--cdf-accent) var(--cdf-l) calc(var(--cdf-c) - 0.04) calc(var(--cdf-hue-base) + var(--cdf-offset, 0)));
+    --cdf-border: oklch(from var(--cdf-accent) var(--cdf-l) var(--cdf-c) calc(var(--cdf-hue-base) + var(--cdf-offset, 0)) / 0.065);
+}
+
+body.cdf-on.cdf-rule-accent .sy__file .file-tree__row[data-cdf] {
+    --cdf-bg: oklch(from var(--cdf-accent) l c h / 0.12);
+    --cdf-bg-strong: oklch(from var(--cdf-accent) l c h / 0.15);
+    --cdf-line: oklch(from var(--cdf-accent) l calc(c - 0.04) h / 0.36);
+    --cdf-rail: oklch(from var(--cdf-accent) l calc(c + 0.03) h / 0.5);
+    --cdf-text: var(--cdf-accent);
+    --cdf-border: oklch(from var(--cdf-accent) l c h / 0.065);
+}
+
+body.cdf-on.cdf-layout-partition .sy__file .file-tree__row[data-cdf] {
+    margin-block: 0;
+    border-radius: 0;
+    background-color: var(--cdf-bg);
+    --b3-list-hover: var(--cdf-bg);
+    --b3-list-active: var(--cdf-bg-strong);
+    --_indentline-color: var(--cdf-line);
+}
+
+body.cdf-on.cdf-layout-partition .sy__file .file-tree__row[data-cdf]::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    z-index: 1;
+    pointer-events: none;
+    background-color: var(--cdf-rail);
+}
+
+body.cdf-on.cdf-layout-partition .sy__file .file-tree__row[data-cdf][data-cdf-last] {
+    margin-bottom: 6px;
+}
+
+body.cdf-on.cdf-layout-partition .sy__file .file-tree__row[data-cdf][data-cdf-last]::before {
+    border-bottom-left-radius: 2px;
+    border-bottom-right-radius: 2px;
+}
+
+body.cdf-on.cdf-layout-card .sy__file .file-tree__row[data-cdf] {
+    background-color: var(--cdf-bg);
+    --b3-list-hover: var(--cdf-bg);
+    --b3-list-active: var(--cdf-bg-strong);
+    --_indentline-color: var(--cdf-line);
+    box-shadow: inset 1px 0 var(--cdf-border), inset -1px 0 var(--cdf-border);
+}
+
+body.cdf-on.cdf-layout-card .sy__file .file-tree__row[data-cdf][data-cdf-first] {
+    border-radius: 8px 8px 0 0;
+    box-shadow: inset 0 1px var(--cdf-border), inset 1px 0 var(--cdf-border), inset -1px 0 var(--cdf-border);
+}
+
+body.cdf-on.cdf-layout-card .sy__file .file-tree__row[data-cdf][data-cdf-last] {
+    margin-bottom: 6px;
+    border-radius: 0 0 8px 8px;
+    box-shadow: inset 0 -1px var(--cdf-border), inset 1px 0 var(--cdf-border), inset -1px 0 var(--cdf-border);
+}
+
+body.cdf-on.cdf-layout-card .sy__file .file-tree__row[data-cdf][data-cdf-first][data-cdf-last] {
+    border-radius: 8px;
+    box-shadow: inset 0 1px var(--cdf-border), inset 0 -1px var(--cdf-border), inset 1px 0 var(--cdf-border), inset -1px 0 var(--cdf-border);
+}
+
+body.cdf-on.cdf-layout-simple .sy__file .file-tree__row[data-cdf] {
+    --b3-list-hover: var(--cdf-bg);
+    --b3-list-active: var(--cdf-bg-strong);
+    --_indentline-color: var(--cdf-line);
+}
+
+body.cdf-on .sy__file .file-tree__row[data-cdf][data-type="navigation-root"] > .b3-list-item__text,
+body.cdf-on .sy__file .file-tree__row[data-cdf][data-type="navigation-closed"] > .b3-list-item__text {
+    color: var(--cdf-text);
+    font-weight: bold;
+}
+
+body.cdf-on .sy__file .file-tree__row[data-cdf][data-type="navigation-root"] > .b3-list-item__icon svg,
+body.cdf-on .sy__file .file-tree__row[data-cdf][data-type="navigation-root"] > .b3-list-item__toggle svg,
+body.cdf-on .sy__file .file-tree__row[data-cdf][data-type="navigation-closed"] > .b3-list-item__icon svg,
+body.cdf-on .sy__file .file-tree__row[data-cdf][data-type="navigation-closed"] > .b3-list-item__toggle svg {
+    color: var(--cdf-text);
+}
+
+body.cdf-on .sy__file .file-tree__row[data-cdf-override] > .b3-list-item__text {
+    color: var(--cdf-text);
+}
+
+body.cdf-on .sy__file .file-tree__row[data-cdf-override] > .b3-list-item__icon svg,
+body.cdf-on .sy__file .file-tree__row[data-cdf-override] > .b3-list-item__toggle svg {
+    color: var(--cdf-text);
+}
+
+body.cdf-on .sy__file .file-tree__pins [data-pin-heading] > .b3-list-item__text,
+body.cdf-on .sy__file .file-tree__pins [data-pin-heading] > .b3-list-item__icon svg,
+body.cdf-on .sy__file .file-tree__pins [data-pin-heading] > .b3-list-item__toggle svg {
+    color: oklch(from var(--cdf-accent) var(--cdf-l) calc(var(--cdf-c) - 0.04) var(--cdf-hue-base));
+    font-weight: bold;
+}
+
+body.cdf-on.cdf-layout-partition .sy__file .file-tree__pins [data-pin-heading],
+body.cdf-on.cdf-layout-card .sy__file .file-tree__pins [data-pin-heading] {
+    background-color: oklch(from var(--cdf-accent) var(--cdf-l) var(--cdf-c) var(--cdf-hue-base) / 0.12);
+}
+
+.cdf-swatch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cdf-swatch::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--cdf-swatch, var(--b3-theme-primary));
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
+}
+
+.cdf-swatch--custom::before {
+    background: conic-gradient(#e5484d, #f76b15, #f5b800, #46a758, #12a594, #0090ff, #6e56cf, #d6409f, #e5484d);
+}
+
+.cdf-range {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cdf-range input[type="range"] {
+    width: 160px;
+    max-width: 42vw;
+}
+
+.cdf-range__value {
+    min-width: 42px;
+    font-size: 12px;
+    text-align: right;
+    color: var(--b3-theme-on-surface);
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+    .cdf-range input[type="range"] {
+        width: 120px;
+    }
+}
